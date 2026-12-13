@@ -106,7 +106,7 @@ const CAM_TOPIC = `tenun/${ROOM}/cam`;
 const PRES_TOPIC = `tenun/${ROOM}/presence`;
 const ID = Math.random().toString(36).slice(2, 8);
 const seen = new Map();
-let remoteUntil = 0, lastSent = 0, client = null;
+let remoteUntil = 0, lastSent = 0, lastState = null, client = null;
 
 function paint() {
   const now = Date.now();
@@ -134,7 +134,8 @@ try {
     if (topic === PRES_TOPIC) { seen.set(msg.id, Date.now()); paint(); return; }
     seen.set(msg.id, Date.now());
     if (msg.o && performance.now() > remoteUntil) {
-      remoteUntil = performance.now() + 260;
+      remoteUntil = performance.now() + 420;
+      lastState = [msg.o[0], msg.o[1], msg.o[2], ...(msg.t || [0, 0.87, 0])];
       mv.cameraOrbit = `${msg.o[0]}rad ${msg.o[1]}rad ${msg.o[2]}m`;
       if (msg.t) mv.cameraTarget = `${msg.t[0]}m ${msg.t[1]}m ${msg.t[2]}m`;
     }
@@ -154,9 +155,12 @@ mv.addEventListener('camera-change', () => {
   if (!client || !client.connected) return;
   if (performance.now() < remoteUntil) return;       // jangan balas pantulan dari perangkat lain
   const now = performance.now();
-  if (now - lastSent < 100) return;
-  lastSent = now;
+  if (now - lastSent < 120) return;
   const o = mv.getCameraOrbit(), t = mv.getCameraTarget();
+  const st = [o.theta, o.phi, o.radius, t.x, t.y, t.z];
+  if (lastState && st.every((v, i) => Math.abs(v - lastState[i]) < (i < 2 ? 0.008 : 0.012))) return;
+  lastSent = now;
+  lastState = st;
   client.publish(CAM_TOPIC, JSON.stringify({
     id: ID, o: [o.theta, o.phi, o.radius], t: [t.x, t.y, t.z],
   }), { qos: 0 });
