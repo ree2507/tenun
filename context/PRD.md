@@ -1,6 +1,6 @@
 # PRD — Tenun Mockup 3D
 
-- Status: implemented & deployed (v1 live), menunggu konfirmasi dosen soal klausa Unity/Unreal
+- Status: deployed (v2 — revisi Rey), menunggu konfirmasi dosen soal klausa Unity/Unreal
 - Tanggal: 2026-12-13
 - Referensi: https://ree2507.github.io/tenun/
 
@@ -22,9 +22,9 @@ memindai QR dari layar proyektor.
 
 | Bagian | Isi |
 |---|---|
-| `/` (index.html) | Viewer 3D penuh layar, tombol Depan/Belakang/Detail motif, QR pojok kanan bawah, pill status koneksi |
+| `/` (index.html) | Viewer 3D (tombol Depan/Belakang), QR pojok kanan bawah, bagian Makna setiap elemen, Spesifikasi, Desain statis |
 | `outfit.glb` | Mannequin stylized + kemeja mandarin + rok tenun bertekstur (17 primitive, ±6.600 segitiga) |
-| Panel "Sistem terdistribusi" | Ringkasan arsitektur (edge, cloud broker, messaging, sinkronisasi, keandalan) |
+| `assets/*.png` | Swatch motif (border, zigzag, matahari, batu, ombak) dipotong dari pola asli |
 
 ## 4. Stack & teknis
 
@@ -51,12 +51,17 @@ Tidak ada data palsu di halaman.
 | 4 | WebAR (`model-viewer` + Scene Viewer Android), bukan Unity/Unreal; QR menuju halaman yang sama |
 | 5 | Hosting GitHub Pages (repo publik) + broker MQTT publik — link tetap hidup tanpa laptop |
 | 6 | Sinkronisasi: state kamera ≤10 Hz, hanya saat berubah; presence heartbeat 4 s |
+| 7 | Revisi: panel "Sistem terdistribusi" dan pill status dihapus dari tampilan (sync tetap jalan) |
+| 8 | Revisi: QR diganti `newBarcode.png` → kreasi AR Assemblr (`asblr.com/s3a0Gz4`), bukan halaman ini |
+| 9 | Revisi: judul jadi "Desain Motif Tenun Digital Batu Karampuana" + alamat Desa Towale; tombol Detail motif dihapus |
+| 10 | Konten baru (makna, spesifikasi, desain statis) memakai font & warna tema situs, bukan palet slide |
 
 ## 7. Eksplisit DI LUAR scope v1
 
 - Tanpa Unity/Unreal (klausa CPMK 03 — lihat Open items).
 - Tanpa iOS/USDZ: iPhone belum diuji; tombol AR butuh `.usdz` untuk Quick Look.
 - Tanpa cloth simulation, animasi, atau variasi warna kain.
+- Tanpa panel penjelasan arsitektur di UI (dihapus pada revisi; arsitektur tetap ada di README).
 - Tanpa backend sendiri (tidak ada server Node yang di-deploy); "cloud" = broker publik.
 - Tanpa laporan/dokumentasi terpisah — laporan sudah dibuat Rey di luar repo ini.
 
@@ -64,10 +69,11 @@ Tidak ada data palsu di halaman.
 
 - `https://ree2507.github.io/tenun/` → 200; `outfit.glb` → 200 (202 KB); `qr.png` → 200.
 - `mv.loaded === true` di desktop dan viewport 390×844; tidak ada overflow horizontal.
-- Presence lintas dua tab: "live · 2 perangkat".
+- Garis ukur desain statis menempel di tepi gambar (terukur: garis 124 px = lebar gambar,
+  400 px = tinggi gambar).
+- Roda mouse di area viewer menggulir halaman; setelah viewer diklik, roda men-zoom kamera.
+- QR hasil kompres `newBarcode.png` ter-dekode ke `https://asblr.com/s3a0Gz4`.
 - Kirim state kamera dari klien luar (Node MQTT) → tab ikut berubah (12° → 52° teramati).
-- Tab mempublikasikan state sendiri saat kamera diputar (51 pesan / 9 s saat masih bocor;
-  setelah perbaikan hanya saat kamera berubah).
 - Belum terverifikasi: AR di HP Android (butuh perangkat fisik) dan Safari iOS.
 
 ## 9. Open items

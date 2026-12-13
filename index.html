@@ -4,119 +4,180 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14121d">
-<title>Tenun — Mockup 3D</title>
+<title>Desain Motif Tenun Digital Batu Karampuana — Desa Towale</title>
 <script type="module" src="https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <style>
-  :root { --bg:#14121d; --ink:#eceaf3; --dim:#9a94ad; --line:#2a2740; --accent:#c97644; --blue:#649bff; }
+  :root { --bg:#14121d; --ink:#eceaf3; --dim:#9a94ad; --body:#c3bdd2; --line:#2a2740; --accent:#c97644; --blue:#649bff; }
   * { box-sizing: border-box; }
-  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink);
-    font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; overflow:hidden; }
-  model-viewer { position:fixed; inset:0 0 64px 0; width:100%; height:calc(100% - 64px); background:
-    radial-gradient(circle at 50% 35%, #23203a 0%, #14121d 62%); --poster-color:transparent; }
-  header { position:fixed; top:0; left:0; padding:22px 24px; pointer-events:none; z-index:2; }
-  h1 { font-size:17px; letter-spacing:.16em; text-transform:uppercase; margin:0; font-weight:600; }
-  header p { margin:6px 0 0; color:var(--dim); font-size:13px; max-width:34ch; }
-  .pill { position:fixed; top:22px; right:24px; z-index:3; display:flex; gap:8px; align-items:center;
-    font-size:12px; color:var(--dim); background:#1b1830cc; border:1px solid var(--line);
-    padding:7px 12px; border-radius:999px; backdrop-filter:blur(6px); }
-  .dot { width:7px; height:7px; border-radius:50%; background:var(--accent); }
-  .dot.live { background:#5ac98a; box-shadow:0 0 8px #5ac98a; }
-  .views { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:3;
-    display:flex; gap:4px; background:#1b1830cc; border:1px solid var(--line); padding:4px;
-    border-radius:999px; backdrop-filter:blur(6px); }
+  html { background: var(--bg); }
+  body { margin:0; color:var(--ink); font:15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  header { padding:26px 28px 0; max-width:1120px; margin:0 auto; }
+  h1 { font-size:16px; letter-spacing:.14em; text-transform:uppercase; margin:0; font-weight:600; line-height:1.5; }
+  h1 span { display:block; color:var(--dim); font-size:12px; letter-spacing:.09em; font-weight:400;
+    margin-top:5px; text-transform:none; }
+  .hint { color:var(--dim); font-size:12.5px; margin:10px 0 0; }
+
+  .stage { position:relative; height:clamp(400px, 68vh, 720px); margin-top:6px; }
+  model-viewer { width:100%; height:100%; background:
+    radial-gradient(circle at 50% 40%, #23203a 0%, #14121d 64%); --poster-color:transparent; }
+  .views { position:absolute; bottom:16px; left:50%; transform:translateX(-50%); display:flex; gap:4px;
+    background:#1b1830cc; border:1px solid var(--line); padding:4px; border-radius:999px;
+    backdrop-filter:blur(6px); }
   .views button { background:none; border:0; color:var(--dim); font:inherit; font-size:13px;
-    padding:7px 16px; border-radius:999px; cursor:pointer; }
+    padding:7px 18px; border-radius:999px; cursor:pointer; }
   .views button:hover { color:var(--ink); }
   .views button.on { background:#312c52; color:var(--ink); }
-  #qr { position:fixed; bottom:24px; right:24px; z-index:3; text-align:center;
-    background:#ffffffee; padding:8px; border-radius:10px; color:#14121d; font-size:11px;
-    line-height:1.35; font-weight:600; text-decoration:none; }
-  #qr img { display:block; width:104px; height:104px; }
-  #qr span { display:block; margin-top:4px; letter-spacing:.02em; }
-  details { position:fixed; bottom:24px; left:24px; z-index:3; max-width:280px; font-size:12px;
-    color:var(--dim); background:#1b1830cc; border:1px solid var(--line); border-radius:10px;
-    padding:10px 12px; backdrop-filter:blur(6px); }
-  details summary { cursor:pointer; color:var(--ink); font-size:12px; }
-  details ul { margin:8px 0 0; padding-left:16px; }
-  details li { margin:3px 0; }
-  button[slot="ar-button"] { position:fixed; bottom:172px; right:24px; z-index:4; border:0;
-    background:var(--accent); color:#191024; font:inherit; font-weight:600; font-size:13px;
-    padding:11px 18px; border-radius:999px; cursor:pointer; box-shadow:0 6px 20px #0006; }
+  .qr { position:absolute; right:24px; bottom:16px; text-align:center; background:#fff; color:#14121d;
+    font-size:11px; font-weight:600; line-height:1.3; text-decoration:none; padding:8px; border-radius:10px; }
+  .qr img { display:block; width:104px; height:104px; }
+  .qr span { display:block; margin-top:4px; }
+  button[slot="ar-button"] { position:absolute; right:24px; bottom:172px; border:0; background:var(--accent);
+    color:#191024; font:inherit; font-weight:600; font-size:13px; padding:11px 18px; border-radius:999px;
+    cursor:pointer; box-shadow:0 6px 20px #0006; }
+
+  main { max-width:1120px; margin:0 auto; padding:0 28px 96px; }
+  section { border-top:1px solid var(--line); padding:34px 0 8px; }
+  h2 { font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent);
+    font-weight:600; margin:0 0 8px; }
+  .lead { color:var(--body); max-width:64ch; margin:0 0 20px; font-size:13.5px; }
+
+  .motifs { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr; }
+  .motifs li { display:flex; gap:18px; align-items:flex-start; padding:16px 0; border-top:1px solid #211e35; }
+  .motifs li:first-child { border-top:0; }
+  .motifs img { width:56px; height:56px; object-fit:cover; border-radius:6px; flex:0 0 auto;
+    border:1px solid var(--line); image-rendering:pixelated; }
+  .motifs h3 { margin:2px 0 4px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; }
+  .motifs p { margin:0; color:var(--body); font-size:13.5px; }
+
+  .spec { margin:0; }
+  .spec > div { display:grid; grid-template-columns:190px 1fr; align-items:baseline;
+    border-top:1px solid #211e35; padding:13px 0; }
+  .spec > div:first-child { border-top:0; }
+  .spec dt { margin:0; color:var(--dim); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; }
+  .spec dd { margin:0; font-size:14px; color:var(--ink); }
+
+  .flat { margin:0; padding:30px 0 0; display:flex; justify-content:center; }
+  .frame { position:relative; }
+  .frame img { height:clamp(240px, 46vh, 400px); width:auto; border:1px solid var(--line); display:block;
+    image-rendering:pixelated; }
+  .dim { position:absolute; font-size:13px; color:var(--body); letter-spacing:.08em; }
+  .dim-w { left:0; right:0; top:-34px; text-align:center; }
+  .dim-w i { display:block; height:1px; background:#6f689a; margin-top:7px; position:relative; }
+  .dim-w i::before, .dim-w i::after { content:""; position:absolute; top:-4px; width:1px; height:9px;
+    background:#6f689a; }
+  .dim-w i::before { left:0; } .dim-w i::after { right:0; }
+  .dim-h { top:0; bottom:0; right:-42px; width:1px; background:#6f689a; }
+  .dim-h::before, .dim-h::after { content:""; position:absolute; left:-4px; height:1px; width:9px;
+    background:#6f689a; }
+  .dim-h::before { top:0; } .dim-h::after { bottom:0; }
+  .dim-h span { position:absolute; top:50%; left:8px; transform:translateY(-50%);
+    writing-mode:vertical-rl; background:var(--bg); padding:8px 0; }
+  .caption { color:var(--dim); font-size:12.5px; text-align:center; margin:22px 0 0; }
+
   @media (max-width:820px) {
-    model-viewer { inset:0 0 112px 0; height:calc(100% - 112px); }
-    header { padding:16px; } h1 { font-size:14px; letter-spacing:.12em; }
-    header p { font-size:12px; max-width:26ch; }
-    .pill { top:16px; right:16px; font-size:11px; }
-    .views { bottom:18px; } .views button { padding:6px 12px; font-size:12px; }
-    #qr { display:none; }          /* di HP tidak perlu QR halaman sendiri */
-    details { display:none; }
-    button[slot="ar-button"] { left:50%; right:auto; transform:translateX(-50%); bottom:100px; }
-    .pill { top:16px; right:16px; }
+    header { padding:18px 18px 0; }
+    h1 { font-size:13.5px; letter-spacing:.1em; }
+    h1 span { font-size:11px; }
+    .stage { height:clamp(340px, 62vh, 560px); }
+    .views { bottom:12px; } .views button { padding:6px 14px; font-size:12px; }
+    .qr { display:none; }            /* di HP tidak perlu scan halaman sendiri */
+    button[slot="ar-button"] { left:50%; right:auto; transform:translateX(-50%); bottom:64px; }
+    main { padding:0 18px 64px; }
+    .spec > div { grid-template-columns:1fr; }
+    .spec dt { padding-bottom:2px; }
+    .flat { padding:28px 0 0; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Tenun Nusantara</h1>
-  <p>Kemeja mandarin + rok tenun. Geser untuk memutar, scroll atau pinch untuk zoom.</p>
+  <h1>Desain Motif Tenun Digital Batu Karampuana
+    <span>Desa Towale, Kecamatan Banawa Tengah, Sulawesi Tengah.</span>
+  </h1>
+  <p class="hint">Geser untuk memutar · klik model lalu scroll untuk zoom · makna motif dan spesifikasi di bawah</p>
 </header>
 
-<div class="pill"><span class="dot" id="dot"></span><span id="net">menyambung…</span></div>
+<div class="stage">
+  <model-viewer id="mv" src="outfit.glb" alt="Mockup 3D kemeja mandarin dan rok tenun motif Batu Karampuana"
+    camera-controls touch-action="none" ar ar-modes="scene-viewer webxr quick-look"
+    ar-scale="fixed" shadow-intensity="1" shadow-softness="0.85" exposure="1.05"
+    environment-image="neutral" camera-orbit="10deg 82deg 3.9m" camera-target="0m 0.87m 0m"
+    field-of-view="32deg" interpolation-decay="120" interaction-policy="allow-when-visible-and-focused"
+    min-camera-orbit="auto 0deg 1m" max-camera-orbit="auto 92deg 8m">
+    <button slot="ar-button">Lihat di ruangan · AR</button>
+  </model-viewer>
 
-<model-viewer id="mv" src="outfit.glb" alt="Mockup 3D kemeja mandarin dan rok tenun"
-  camera-controls touch-action="none" ar ar-modes="scene-viewer webxr quick-look"
-  ar-scale="fixed" shadow-intensity="1" shadow-softness="0.85" exposure="1.05"
-  environment-image="neutral" camera-orbit="10deg 82deg 3.9m" camera-target="0m 0.87m 0m"
-  field-of-view="32deg" interpolation-decay="120" interaction-policy="allow-when-visible"
-  min-camera-orbit="auto 0deg 1m" max-camera-orbit="auto 92deg 8m">
-  <button slot="ar-button">Lihat di ruangan · AR</button>
-</model-viewer>
+  <div class="views">
+    <button data-orbit="10deg 82deg 3.9m" class="on">Depan</button>
+    <button data-orbit="190deg 82deg 3.9m">Belakang</button>
+  </div>
 
-<div class="views">
-  <button data-orbit="10deg 82deg 3.9m" class="on">Depan</button>
-  <button data-orbit="190deg 82deg 3.9m">Belakang</button>
-  <button data-orbit="10deg 74deg 1.5m">Detail motif</button>
+  <a class="qr" href="https://asblr.com/s3a0Gz4" rel="noopener">
+    <img src="qr.png" alt="QR menuju tampilan AR">
+    <span>Scan untuk AR</span>
+  </a>
 </div>
 
-<details>
-  <summary>Sistem terdistribusi</summary>
-  <ul>
-    <li>Klien edge: browser HP/laptop, model GLB (185 KB) dari CDN.</li>
-    <li>Cloud: broker MQTT publik, topik per-ruang.</li>
-    <li>Messaging: MQTT over WSS, publish/subscribe QoS 0.</li>
-    <li>Sinkronisasi kamera ≤10 Hz, payload ±90 B.</li>
-    <li>Keandalan: heartbeat 4 s + reconnect otomatis.</li>
-  </ul>
-</details>
+<main>
+  <section id="makna">
+    <h2>Makna setiap elemen</h2>
+    <p class="lead">Motif ini terinspirasi dari keindahan alam dan kekayaan budaya Desa Towale, dengan elemen
+      utama Batu Karampuana sebagai ikon pariwisata, matahari, ombak, dan garis pantai yang mencerminkan
+      karakter pesisir serta semangat masyarakatnya.</p>
+    <ul class="motifs">
+      <li><img src="assets/border.png" alt="Motif border">
+        <div><h3>Border</h3><p>Melambangkan kesatuan dan ketetapan dalam kehidupan.</p></div></li>
+      <li><img src="assets/zigzag.png" alt="Motif zigzag">
+        <div><h3>Zigzag</h3><p>Garis pantai dan pegunungan yang menjadi pelindung dan sumber kehidupan.</p></div></li>
+      <li><img src="assets/matahari.png" alt="Motif matahari">
+        <div><h3>Matahari</h3><p>Sumber energi, harapan, dan semangat baru bagi masyarakat.</p></div></li>
+      <li><img src="assets/batu.png" alt="Motif Batu Karampuana">
+        <div><h3>Batu Karampuana</h3><p>Ikon pariwisata Desa Towale yang melambangkan kekuatan,
+          keteguhan, dan warisan alam.</p></div></li>
+      <li><img src="assets/ombak.png" alt="Motif ombak">
+        <div><h3>Ombak</h3><p>Dinamika kehidupan masyarakat pesisir yang terus bergerak dan beradaptasi.</p></div></li>
+    </ul>
+  </section>
 
-<a id="qr" href="#" aria-label="QR membuka tampilan 3D di HP">
-  <img src="qr.png" alt="QR code" width="104" height="104">
-  <span>Scan untuk AR</span>
-</a>
+  <section id="spesifikasi">
+    <h2>Spesifikasi</h2>
+    <dl class="spec">
+      <div><dt>Ukuran jadi</dt><dd>60 cm × 180 cm</dd></div>
+      <div><dt>Teknik tenun</dt><dd>ATBM (Alat Tenun Bukan Mesin)</dd></div>
+      <div><dt>Bahan</dt><dd>Katun / polyester (optional)</dd></div>
+      <div><dt>Warna dominan</dt><dd>Navy, orange, biru, abu, krem</dd></div>
+      <div><dt>Penggunaan</dt><dd>Sarung tradisional / kain tenun</dd></div>
+    </dl>
+  </section>
+
+  <section id="desain">
+    <h2>Desain statis</h2>
+    <p class="lead">Tampak datar motif (bukan objek 3D), dengan ukuran jadi kain.</p>
+    <figure class="flat">
+      <div class="frame">
+        <span class="dim dim-w">60 cm<i></i></span>
+        <img src="textile.png" alt="Desain statis motif tenun, 60 cm x 180 cm">
+        <span class="dim dim-h"><span>180 cm</span></span>
+      </div>
+    </figure>
+    <p class="caption">pola 128 × 416 px · 5 pita motif · repeat 4× keliling kain</p>
+  </section>
+</main>
 
 <script>
 const mv = document.querySelector('#mv');
-const dot = document.querySelector('#dot');
-const net = document.querySelector('#net');
 const ORBIT_BTN = document.querySelectorAll('[data-orbit]');
 
-// ---- sinkronisasi antar perangkat lewat broker publik (bagian terdistribusi) ----
+// ---- sinkronisasi kamera antar perangkat lewat broker publik (bagian terdistribusi) ----
 const ROOM = 'tenun-f0925-2026-7f3a';
 const CAM_TOPIC = `tenun/${ROOM}/cam`;
 const PRES_TOPIC = `tenun/${ROOM}/presence`;
 const ID = Math.random().toString(36).slice(2, 8);
 const seen = new Map();
 let remoteUntil = 0, lastSent = 0, lastState = null, client = null;
-
-function paint() {
-  const now = Date.now();
-  for (const [id, t] of seen) if (now - t > 12000) seen.delete(id);
-  net.textContent = client && client.connected
-    ? `live · ${seen.size + 1} perangkat` : 'menyambung ulang…';
-  dot.classList.toggle('live', !!(client && client.connected));
-}
 
 try {
   client = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
@@ -125,15 +186,12 @@ try {
   client.on('connect', () => {
     client.subscribe([CAM_TOPIC, PRES_TOPIC], { qos: 0 });
     beat();
-    paint();
   });
-  client.on('close', paint);
-  client.on('error', () => {});
   client.on('message', (topic, payload) => {
     let msg;
     try { msg = JSON.parse(payload.toString()); } catch { return; }
     if (msg.id === ID) return;
-    if (topic === PRES_TOPIC) { seen.set(msg.id, Date.now()); paint(); return; }
+    if (topic === PRES_TOPIC) { seen.set(msg.id, Date.now()); return; }
     seen.set(msg.id, Date.now());
     if (msg.o && performance.now() > remoteUntil) {
       remoteUntil = performance.now() + 420;
@@ -142,20 +200,16 @@ try {
       if (msg.t) mv.cameraTarget = `${msg.t[0]}m ${msg.t[1]}m ${msg.t[2]}m`;
     }
   });
-} catch (e) {
-  net.textContent = 'offline';
-}
+} catch (e) { /* tanpa broker, viewer tetap jalan */ }
 
 function beat() {
-  if (!client || !client.connected) return;
-  client.publish(PRES_TOPIC, JSON.stringify({ id: ID }), { qos: 0 });
+  if (client && client.connected) client.publish(PRES_TOPIC, JSON.stringify({ id: ID }), { qos: 0 });
 }
 setInterval(beat, 4000);
-setInterval(paint, 2000);
 
 mv.addEventListener('camera-change', () => {
   if (!client || !client.connected) return;
-  if (performance.now() < remoteUntil) return;       // jangan balas pantulan dari perangkat lain
+  if (performance.now() < remoteUntil) return;      // jangan balas pantulan dari perangkat lain
   const now = performance.now();
   if (now - lastSent < 120) return;
   const o = mv.getCameraOrbit(), t = mv.getCameraTarget();
@@ -172,9 +226,6 @@ ORBIT_BTN.forEach((b) => b.addEventListener('click', () => {
   ORBIT_BTN.forEach((x) => x.classList.toggle('on', x === b));
   mv.cameraOrbit = b.dataset.orbit;
 }));
-
-const here = location.href.split('#')[0];
-document.querySelector('#qr').href = here;
 </script>
 </body>
 </html>

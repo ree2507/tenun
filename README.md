@@ -1,18 +1,20 @@
-# Tenun — Mockup 3D interaktif
+# Desain Motif Tenun Digital Batu Karampuana — Desa Towale
 
 Mockup 3D kemeja mandarin + rok tenun, dibangun dari `masterJPG2.jpg` (pola) dan
 `mockup1.png` (referensi outfit). Tanpa Blender: geometri dibuat parametrik dengan
 Python, diekspor ke `outfit.glb`, ditampilkan lewat `<model-viewer>` sehingga bisa
-diputar, di-zoom, dan dibuka dalam mode AR kamera di HP Android.
+diputar, di-zoom, dan dibuka dalam mode AR kamera di HP Android. Halaman juga memuat
+makna setiap elemen motif, spesifikasi kain, dan desain statis beserta ukurannya.
 
 ## Isi
 
 | File | Fungsi |
 |---|---|
-| `index.html` | Viewer (model-viewer), tombol tampak, QR, sinkronisasi MQTT |
+| `index.html` | Viewer (model-viewer), tombol Depan/Belakang, QR, bagian makna/spesifikasi/desain, sinkronisasi MQTT |
 | `outfit.glb` | Model: mannequin + kemeja + rok (17 primitive, ±6.500 segitiga) |
 | `textile.png` | Tekstur tenun, hasil posterize 16 warna dari `masterJPG2.jpg` |
-| `qr.png` | QR menuju halaman ini (untuk scan di HP) |
+| `assets/*.png` | Potongan motif (border, zigzag, matahari, batu, ombak) untuk daftar makna |
+| `qr.png` | Hasil kompres dari `newBarcode.png`; menuju kreasi AR Assemblr (`asblr.com/s3a0Gz4`) |
 | `scripts/build_glb.py` | Generator model + GLB (jalankan ulang kalau geometri diubah) |
 | `masterJPG2.jpg`, `mockup1.png` | Sumber desain |
 
@@ -41,6 +43,16 @@ pixel tetap tajam.
   lain menerapkan state itu, sehingga semua penonton melihat sudut yang sama.
 - **Keandalan**: heartbeat 4 s, presence kedaluwarsa 12 s, reconnect otomatis 2 s.
 - **Efisiensi**: payload ±90 B, hanya dikirim saat kamera berubah; aset statis dari cache CDN.
+
+## Halaman
+
+1. **Viewer 3D** — mannequin + kemeja + rok, tombol Depan/Belakang, QR di pojok.
+2. **Makna setiap elemen** — border, zigzag, matahari, Batu Karampuana, ombak; tiap
+   baris memakai potongan pola asli sebagai swatch.
+3. **Spesifikasi** — ukuran jadi 60 × 180 cm, teknik ATBM, bahan, warna dominan, penggunaan.
+4. **Desain statis** — tampak datar pola dengan garis ukur 60 cm (lebar) dan 180 cm (panjang).
+
+Font dan warna mengikuti tema situs (system-ui, `--ink` / `--body` / `--dim`, aksen `--accent`).
 
 ## Catatan penilaian
 
