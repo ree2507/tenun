@@ -187,17 +187,21 @@ def build():
                   (1.462, 0.090, 0.072), (1.470, 0.070, 0.058)], segs=72)
     parts.append(shirt)
 
-    for side in (1, -1):
-        sleeve = Part("white")
-        path = [(side * 0.030, 1.398, 0.000), (side * 0.105, 1.400, 0.000),
-                (side * 0.170, 1.390, 0.000), (side * 0.222, 1.348, 0.005),
-                (side * 0.262, 1.290, 0.010), (side * 0.290, 1.212, 0.015),
-                (side * 0.308, 1.128, 0.020), (side * 0.316, 1.055, 0.025),
-                (side * 0.318, 1.030, 0.028)]
-        radii = [0.090, 0.090, 0.082, 0.070, 0.062, 0.057, 0.052, 0.047, 0.045]
-        tube(sleeve, path, radii, segs=22)
-        parts.append(sleeve)
+    # lengan dibangun sekali di sisi +x lalu dicerminkan: simetri dijamin, tanpa twist frame
+    sleeve = Part("white")
+    sleeve_path = [(0.030, 1.398, 0.000), (0.105, 1.400, 0.000), (0.170, 1.390, 0.000),
+                   (0.222, 1.348, 0.005), (0.262, 1.290, 0.010), (0.290, 1.212, 0.015),
+                   (0.308, 1.128, 0.020), (0.316, 1.055, 0.025), (0.318, 1.030, 0.028)]
+    tube(sleeve, sleeve_path, [0.090, 0.090, 0.082, 0.070, 0.062, 0.057, 0.052, 0.047, 0.045],
+         segs=24)
+    parts.append(sleeve)
+    mirrored = Part("white")
+    mirrored.pos = list(sleeve.pos); mirrored.uv = list(sleeve.uv)
+    mirrored.hint = list(sleeve.hint); mirrored.idx = list(sleeve.idx)
+    mirror_x(mirrored)
+    parts.append(mirrored)
 
+    for side in (1, -1):
         hand = Part("skin")
         ellipsoid(hand, (side * 0.318, 1.012, 0.030), (0.049, 0.055, 0.049), segs=18, rings=12)
         parts.append(hand)
