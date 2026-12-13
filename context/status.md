@@ -27,6 +27,11 @@
 - Presence 2 tab: "live · 2 perangkat"; state kamera dari klien luar diterapkan (12° → 52°).
 - Model bottom 732 px < bar bawah 768 px (tidak tertutup).
 
+**Koreksi framing**
+- `min/max-camera-orbit` dengan `auto` pada radius meng-clamp radius ke nilai auto,
+  sehingga figur terpotong di kepala. Diganti radius eksplisit (`1m`..`8m`) + radius
+  kamera 3,9 m; margin atas/bawah desktop 122/137 px, mobile 42/135 px.
+
 **Belum bisa diverifikasi**
 - AR kamera di HP Android (butuh perangkat fisik; `canActivateAR` false di desktop).
 - iOS/Quick Look (belum ada `.usdz`).
